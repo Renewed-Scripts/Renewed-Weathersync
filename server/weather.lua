@@ -102,6 +102,10 @@ end)
 -- Scheduled restart --
 if useScheduledWeather then
     AddEventHandler('txAdmin:events:scheduledRestart', function(eventData)
+        -- Keep the snow (decemberSnow / XMAS) instead of switching to rain and thunder before the restart
+        local currentWeather = GlobalState.weather
+        if currentWeather and currentWeather.weather == 'XMAS' then return end
+
         local secondsRemaining = eventData.secondsRemaining
         local weather = secondsRemaining == 900 and 'OVERCAST' or secondsRemaining == 600 and 'RAIN' or secondsRemaining == 300 and 'THUNDER'
 
